@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA | Alta Joyería</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        anthracite: '#121212',
+                        charcoal: '#1A1A1A',
+                        ivory: '#F9F8F6',
+                        softGold: '#D4AF37',
+                        champagne: '#E6D7C3',
+                        stoneGray: '#2A2A2A'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #121212;
+            color: #F9F8F6;
+            font-family: 'Montserrat', sans-serif;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-anthracite text-ivory antialiased selection:bg-softGold selection:text-anthracite">
+
+    <!-- Top Notification Bar -->
+    <div class="bg-charcoal text-champagne text-[10px] tracking-[0.2em] uppercase text-center py-2 px-4 border-b border-softGold/20 font-sans">
+        Envío asegurado y cortesía en empaque de lujo
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-anthracite/95 backdrop-blur-md border-b border-softGold/10">
+        <div class="max-w-md mx-auto px-4 h-16 flex items-center justify-between">
+            <button onclick="toggleMenu()" class="text-softGold p-1 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+            <a href="#" class="font-serif text-xl tracking-[0.25em] text-ivory font-semibold">AURELIA</a>
+            <button onclick="openCart()" class="text-softGold p-1 relative focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+                <span id="cart-badge" class="absolute -top-1 -right-1 bg-softGold text-anthracite text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold hidden">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-anthracite z-50 transform -translate-x-full transition-transform duration-300 flex flex-col p-6">
+        <div class="flex justify-between items-center mb-8">
+            <span class="font-serif text-2xl tracking-[0.2em] text-softGold">AURELIA</span>
+            <button onclick="toggleMenu()" class="text-ivory p-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-6 text-lg font-serif">
+            <a href="#coleccion" onclick="toggleMenu()" class="text-champagne hover:text-softGold tracking-widest">Alta Joyería</a>
+            <a href="#minimalista" onclick="toggleMenu()" class="text-champagne hover:text-softGold tracking-widest">Línea Contemporánea</a>
+            <a href="#artesanal" onclick="toggleMenu()" class="text-champagne hover:text-softGold tracking-widest">Diseño Exclusivo</a>
+            <a href="#experiencia" onclick="toggleMenu()" class="text-champagne hover:text-softGold tracking-widest">La Maison</a>
+        </nav>
+        <div class="mt-auto pt-6 border-t border-softGold/20 text-xs text-champagne/70 tracking-wider">
+            <p>Atención Personalizada</p>
+            <p class="text-softGold mt-1">+34 900 123 456</p>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-[75vh] flex items-center justify-center text-center px-4 overflow-hidden border-b border-softGold/10">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80" alt="Joyería de Lujo Clásico" class="w-full h-full object-cover opacity-40 scale-105 transform transition-transform duration-1000">
+            <div class="absolute inset-0 bg-gradient-to-t from-anthracite via-anthracite/40 to-transparent"></div>
+        </div>
+        <div class="relative z-10 max-w-xs mx-auto space-y-4">
+            <span class="text-softGold text-xs uppercase tracking-[0.3em] block">Colección Atemporal</span>
+            <h1 class="text-3xl font-normal tracking-wide text-ivory leading-tight">Elegancia y Prestigio Absoluto</h1>
+            <p class="text-xs text-champagne font-light tracking-wider leading-relaxed">Piezas maestras forjadas en oro de 18K y piedras preciosas seleccionadas.</p>
+            <div class="pt-4">
+                <a href="#coleccion" class="inline-block border border-softGold text-softGold hover:bg-softGold hover:text-anthgracite text-xs uppercase tracking-[0.2em] py-3 px-8 transition-all duration-300 font-medium">
+                    Explorar Piezas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content / Catalog -->
+    <main class="max-w-md mx-auto px-4 py-12 space-y-16">
+
+        <!-- Section 1: Alta Joyería y Lujo Clásico -->
+        <section id="coleccion" class="space-y-6">
+            <div class="text-center space-y-2">
+                <span class="text-softGold text-[10px] uppercase tracking-[0.3em]">Exclusividad</span>
+                <h2 class="text-2xl font-serif text-ivory">Alta Joyería Clásica</h2>
+                <div class="w-8 h-[1px] bg-softGold mx-auto mt-2"></div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Product 1 -->
+                <div class="bg-charcoal border border-softGold/10 rounded-sm overflow-hidden group">
+                    <div class="relative h-72 bg-stoneGray overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" alt="Anillo Solitario Diamante" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-anthracite/80 text-softGold text-[10px] uppercase tracking-widest px-2 py-1 border border-softGold/20">Oro 18K</span>
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <h3 class="font-serif text-lg text-ivory tracking-wide">Anillo Solitario Imperial</h3>
+                        <p class="text-xs text-champagne/80 font-light leading-relaxed">Diamante corte brillante montado en oro amarillo pulido a mano.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-softGold/10">
+                            <span class="text-softGold font-serif text-base">€ 4,850</span>
+                            <button onclick="addToCart('Anillo Solitario Imperial', 4850)" class="bg-softGold text-anthracite text-xs uppercase tracking-widest font-semibold px-4 py-2 hover:bg-champagne transition-colors">
+                                Adquirir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-charcoal border border-softGold/10 rounded-sm overflow-hidden group">
+                    <div class="relative h-72 bg-stoneGray overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Collar Esmeralda" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-anthracite/80 text-softGold text-[10px] uppercase tracking-widest px-2 py-1 border border-softGold/20">Edición Limitada</span>
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <h3 class="font-serif text-lg text-ivory tracking-wide">Collar Gota de Esmeralda</h3>
+                        <p class="text-xs text-champagne/80 font-light leading-relaxed">Esmeralda natural de 2.5ct rodeada de delicados micro-diamantes.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-softGold/10">
+                            <span class="text-softGold font-serif text-base">€ 6,200</span>
+                            <button onclick="addToCart('Collar Gota de Esmeralda', 6200)" class="bg-softGold text-anthracite text-xs uppercase tracking-widest font-semibold px-4 py-2 hover:bg-champagne transition-colors">
+                                Adquirir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Joyería Minimalista y Contemporánea -->
+        <section id="minimalista" class="space-y-6 pt-6">
+            <div class="text-center space-y-2">
+                <span class="text-softGold text-[10px] uppercase tracking-[0.3em]">Sutileza y Modernidad</span>
+                <h2 class="text-2xl font-serif text-ivory">Línea Contemporánea</h2>
+                <div class="w-8 h-[1px] bg-softGold mx-auto mt-2"></div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Product 3 -->
+                <div class="bg-charcoal border border-softGold/10 rounded-sm overflow-hidden group">
+                    <div class="relative h-72 bg-stoneGray overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1611591483241-2d4e8b3400a4?auto=format&fit=crop&w=600&q=80" alt="Brazalete Minimalista" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-anthracite/80 text-softGold text-[10px] uppercase tracking-widest px-2 py-1 border border-softGold/20">Plata & Oro</span>
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <h3 class="font-serif text-lg text-ivory tracking-wide">Brazalete Línea Pura</h3>
+                        <p class="text-xs text-champagne/80 font-light leading-relaxed">Diseño arquitectónico y limpio para el uso diario sofisticado.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-softGold/10">
+                            <span class="text-softGold font-serif text-base">€ 890</span>
+                            <button onclick="addToCart('Brazalete Línea Pura', 890)" class="bg-softGold text-anthracite text-xs uppercase tracking-widest font-semibold px-4 py-2 hover:bg-champagne transition-colors">
+                                Adquirir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Diseño Artesanal y Femenino -->
+        <section id="artesanal" class="space-y-6 pt-6">
+            <div class="text-center space-y-2">
+                <span class="text-softGold text-[10px] uppercase tracking-[0.3em]">Arte y Autor</span>
+                <h2 class="text-2xl font-serif text-ivory">Colección Orgánica</h2>
+                <div class="w-8 h-[1px] bg-softGold mx-auto mt-2"></div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Product 4 -->
+                <div class="bg-charcoal border border-softGold/10 rounded-sm overflow-hidden group">
+                    <div class="relative h-72 bg-stoneGray overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" alt="Pendientes Artesanales" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-anthracite/80 text-softGold text-[10px] uppercase tracking-widest px-2 py-1 border border-softGold/20">Hecho a Mano</span>
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <h3 class="font-serif text-lg text-ivory tracking-wide">Pendientes Textura Templo</h3>
+                        <p class="text-xs text-champagne/80 font-light leading-relaxed">Acabado texturizado en oro mate con inspiración clásica romana.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-softGold/10">
+                            <span class="text-softGold font-serif text-base">€ 1,350</span>
+                            <button onclick="addToCart('Pendientes Textura Templo', 1350)" class="bg-softGold text-anthracite text-xs uppercase tracking-widest font-semibold px-4 py-2 hover:bg-champagne transition-colors">
+                                Adquirir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Experience / Philosophy -->
+        <section id="experiencia" class="bg-charcoal border border-softGold/20 p-6 text-center space-y-4 my-12">
+            <span class="text-softGold text-[10px] uppercase tracking-[0.3em]">La Maison Aurelia</span>
+            <h3 class="font-serif text-xl text-ivory">El Arte del Menos es Más</h3>
+            <p class="text-xs text-champagne/80 font-light leading-relaxed">
+                Cada joya se entrega en nuestro empaque exclusivo de papel texturizado marfil, realzado con stamping metálico y sellado de autenticidad.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal border-t border-softGold/20 py-8 px-4 text-center space-y-4">
+        <h4 class="font-serif text-lg tracking-[0.2em] text-ivory">AURELIA</h4>
+        <p class="text-[11px] text-champagne/60 tracking-wider">Alta Joyería &bull; París &bull; Milán &bull; Madrid</p>
+        <div class="text-[10px] text-champagne/40 pt-4 border-t border-softGold/10">
+            &copy; 2026 AURELIA. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex justify-end">
+        <div class="bg-anthracite w-full max-w-xs h-full flex flex-col p-6 border-l border-softGold/20">
+            <div class="flex justify-between items-center pb-4 border-b border-softGold/20">
+                <h3 class="font-serif text-lg text-ivory tracking-wide">Su Bolsa</h3>
+                <button onclick="closeCart()" class="text-ivory p-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="flex-1 overflow-y-auto py-4 space-y-4">
+                <p class="text-xs text-champagne/60 text-center py-8">Su bolsa se encuentra vacía.</p>
+            </div>
+
+            <div class="border-t border-softGold/20 pt-4 space-y-3">
+                <div class="flex justify-between text-sm">
+                    <span class="text-champagne">Total:</span>
+                    <span id="cart-total" class="text-softGold font-serif font-semibold">€ 0</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-softGold text-anthracite text-xs uppercase tracking-[0.2em] py-3 font-semibold hover:bg-champagne transition-colors">
+                    Tramitar Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-softGold text-anthracite text-xs font-semibold py-2 px-6 rounded-sm shadow-lg opacity-0 transition-opacity duration-300 pointer-events-none z-50">
+        Pieza agregada a la bolsa
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let cart = [];
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('-translate-x-full');
+        }
+
+        function openCart() {
+            document.getElementById('cart-modal').classList.remove('hidden');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            showToast();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const itemsContainer = document.getElementById('cart-items');
+            const totalElement = document.getElementById('cart-total');
+
+            if (cart.length > 0) {
+                badge.classList.remove('hidden');
+                badge.textContent = cart.length;
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p class="text-xs text-champagne/60 text-center py-8">Su bolsa se encuentra vacía.</p>';
+                totalElement.textContent = '€ 0';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="flex justify-between items-center bg-charcoal p-3 border border-softGold/10">
+                        <div>
+                            <h4 class="font-serif text-sm text-ivory">${item.name}</h4>
+                            <span class="text-softGold text-xs">€ ${item.price.toLocaleString()}</span>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-champagne/40 hover:text-ivory text-xs">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            });
+
+            itemsContainer.innerHTML = html;
+            totalElement.textContent = `€ ${total.toLocaleString()}`;
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2000);
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            alert('Gracias por su interés. Su solicitud de alta joyería está siendo procesada de forma segura.');
+            cart = [];
+            updateCartUI();
+            closeCart();
+        }
+    </script>
+</body>
+</html>
